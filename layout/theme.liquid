@@ -82,13 +82,5 @@
   <div class="toast glass-soft" id="toast" role="status" aria-live="polite"></div>
 
   <script src="{{ 'hiatus.js' | asset_url }}" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script>
-    (function(){
-      if(window.innerWidth<=768||'ontouchstart' in window)return;
-      var l=new Lenis({lerp:0.07,smoothWheel:true,wheelMultiplier:0.8});
-      (function r(t){l.raf(t);requestAnimationFrame(r)})(performance.now());
-    })();
-  </script>
 {%- capture ecom_footer_content -%}{%- render 'ecom_footer' -%}{%- endcapture -%}{%- unless ecom_footer_content contains 'Liquid error' -%}{{ ecom_footer_content }}{%- endunless -%}</body>
 </html>

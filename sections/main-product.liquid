@@ -54,6 +54,10 @@
   elsif product.gift_card?
     assign size_label = 'Amount'
   endif
+  assign gc_turn = false
+  if product.handle == 'gift-card' or product.id == 7321696829483
+    assign gc_turn = true
+  endif
 -%}
 <div class="wrap" data-product-section data-handle="{{ product.handle }}">
   <nav class="crumbs crumbs-top" aria-label="Breadcrumb"><a href="{{ routes.root_url }}">Home</a> / {% if collection %}<a href="{{ collection.url }}">{{ collection.title }}</a>{% else %}<a href="{{ routes.all_products_collection_url }}">Shop</a>{% endif %} / <span aria-current="page">{%- render 'title-fmt', title: product.title -%}</span></nav>
@@ -64,6 +68,14 @@
   </div>
   <section class="pdp">
     <div class="pdp-media" aria-label="{{ product.title | escape }} media">
+      {%- if gc_turn -%}
+        <figure class="pm pm-vid pm-turn cut">
+          {% render 'gift-card-turntable', context: 'pdp', alt: product.title %}
+        </figure>
+        <figure class="pm gc-photo">
+          {% render 'gift-card-turntable', context: 'photo', alt: product.title %}
+        </figure>
+      {%- else -%}
       {%- for media in product.media -%}
         {%- if media.media_type == 'image' -%}
           <figure class="pm{% if forloop.first %} cut{% endif %}">
@@ -81,8 +93,9 @@
       {%- else -%}
         <figure class="pm cut">{{ 'product-1' | placeholder_svg_tag }}</figure>
       {%- endfor -%}
+      {%- endif -%}
     </div>
-    {%- if product.media.size > 1 -%}
+    {%- if gc_turn == false and product.media.size > 1 -%}
       <div class="pm-thumbs" aria-label="Media thumbnails">{%- for media in product.media -%}{%- if media.media_type == 'image' or media.media_type == 'video' or media.media_type == 'external_video' -%}<button type="button" class="pm-th{% if forloop.first %} on{% endif %}" data-slide="{{ forloop.index0 }}">{{ media.preview_image | image_url: width: 120 | image_tag: alt: media.alt, loading: 'lazy', widths: '120' }}</button>{%- endif -%}{%- endfor -%}</div>
     {%- endif -%}
     <div class="buy glass">
@@ -93,7 +106,7 @@
       {%- if benefit != blank -%}<p class="pdp-benefit pdp-desk-head">{{ benefit }}</p>{%- endif -%}
       <div class="row">
         <span class="price" id="pdpPrice">{% render 'price', product: product, variant: cur %}</span>
-        <button type="button" class="wish-pdp wish-pdp-top" data-wish="{{ product.handle }}">{% render 'icon', name: 'ribbon' %}</button>
+        {%- unless product.gift_card? -%}<button type="button" class="wish-pdp wish-pdp-top" data-wish="{{ product.handle }}">{% render 'icon', name: 'ribbon' %}</button>{%- endunless -%}
         {%- if cur.price > 0 -%}
           <div class="bnpl-row">or 4 x <b class="price" id="pdpInst">{{ cur.price | divided_by: 4 | money }}</b> with <img class="bnpl-logo" src="{{ 'afterpay-logo.webp' | asset_url }}" alt="Afterpay" loading="lazy"> or <img class="bnpl-logo bnpl-pp" src="{{ 'paypal-logo.webp' | asset_url }}" alt="PayPal" loading="lazy"></div>
         {%- endif -%}
@@ -109,7 +122,7 @@
           {%- endif -%}
           {%- if sized -%}
             <div class="opt-row opt-size">
-              <div class="opt-size-head"><span class="ol">{{ size_label }}:</span><span class="ov" id="sizeVal"><img class="sw-img" src="{{ 'ico-size.webp' | asset_url }}" alt="Size" width="32" height="32" loading="lazy">No Size Selected</span>{% if is_ring %}<button type="button" class="size-guide" data-sizeguide>Size guide</button>{% endif %}</div>
+              <div class="opt-size-head"><span class="ol">{{ size_label }}:</span>{%- unless product.gift_card? or product.handle == 'gift-card' or product.id == 7321696829483 -%}<span class="ov" id="sizeVal"><img class="sw-img" src="{{ 'ico-size.webp' | asset_url }}" alt="Size" width="32" height="32" loading="lazy">No Size Selected</span>{%- endunless -%}{% if is_ring %}<button type="button" class="size-guide" data-sizeguide>Size guide</button>{% endif %}</div>
               <div class="sizes{% if product.variants.size <= 2 %} wide{% endif %}">
                 {%- for v in product.variants -%}
                   {%- liquid
@@ -123,7 +136,7 @@
               </div>
             </div>
           {%- elsif product.has_only_default_variant == false -%}
-            <div class="opt-row"><span class="ol">{{ size_label }}:</span><span class="ov"><img class="sw-img" src="{{ 'ico-size.webp' | asset_url }}" alt="Size" width="32" height="32" loading="lazy">{% render 'size-label', value: cur.title, mode: 'plain' %}</span></div>
+            <div class="opt-row"><span class="ol">{{ size_label }}:</span><span class="ov">{%- unless product.gift_card? or product.handle == 'gift-card' or product.id == 7321696829483 -%}<img class="sw-img" src="{{ 'ico-size.webp' | asset_url }}" alt="Size" width="32" height="32" loading="lazy">{%- endunless -%}{% render 'size-label', value: cur.title, mode: 'plain' %}</span></div>
           {%- endif -%}
         </div>
         <div class="need" id="need" role="alert"></div>

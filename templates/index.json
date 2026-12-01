@@ -15,40 +15,22 @@
         "s1": {
           "type": "slide",
           "settings": {
-            "desktop_asset": "bf-hero-c-pane-desktop.jpg",
-            "mobile_asset": "bf-hero-c-photo-mobile.jpg",
-            "link": "/collections/black-friday"
-          }
-        },
-        "s2": {
-          "type": "slide",
-          "settings": {
-            "desktop_asset": "bf-hero-b-pane-desktop.jpg",
-            "mobile_asset": "bf-hero-b-photo-mobile.jpg",
-            "link": "/collections/black-friday"
-          }
-        },
-        "s3": {
-          "type": "slide",
-          "settings": {
-            "desktop_asset": "bf-hero-d-pane-desktop.jpg",
-            "mobile_asset": "bf-hero-d-photo-mobile.jpg",
-            "link": "/collections/black-friday"
+            "desktop_asset": "hero-terrace.webp",
+            "mobile_asset": "hero-mobile.webp",
+            "link": "/collections/all"
           }
         }
       },
       "block_order": [
-        "s1",
-        "s2",
-        "s3"
+        "s1"
       ],
       "settings": {
-        "eyebrow": "Black Friday",
-        "heading_line_1": "Up to",
-        "heading_line_2": "40% off",
-        "btn_label": "Shop the sale",
-        "btn_link": "/collections/black-friday",
-        "subtext": "6 – 30 NOVEMBER · NO CODE NEEDED"
+        "eyebrow": "Euro Summer",
+        "heading_line_1": "Earn the",
+        "heading_line_2": "pause.",
+        "btn_label": "Shop the collection",
+        "btn_link": "/collections/all",
+        "subtext": "925 sterling silver. Made to last."
       }
     },
     "trust": {
@@ -83,7 +65,7 @@
           "settings": {
             "icon": "truck",
             "title": "Free Express Shipping",
-            "text": "For Black Friday. Australia-wide, no minimum."
+            "text": "On orders over $149. Australia-wide."
           }
         }
       },
@@ -101,13 +83,6 @@
     "tabs": {
       "type": "product-tabs",
       "blocks": {
-        "sale": {
-          "type": "tab",
-          "settings": {
-            "label": "Black Friday",
-            "collection": "black-friday"
-          }
-        },
         "best": {
           "type": "tab",
           "settings": {
@@ -138,7 +113,6 @@
         }
       },
       "block_order": [
-        "sale",
         "best",
         "rings",
         "bracelets",
@@ -224,7 +198,7 @@
         "line_2": "not out.",
         "text": "<p>Premium 925 sterling silver from the Unearthed collection. Finished like an heirloom, and backed by a lifetime warranty.</p>",
         "btn_label": "Shop Unearthed",
-        "btn_link": ""
+        "btn_link": "/collections/unearthed"
       }
     },
     "worn": {
