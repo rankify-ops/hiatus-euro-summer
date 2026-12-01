@@ -259,7 +259,8 @@ footer .glass{color:var(--stone)}
 .tab:hover{color:#17140f}
 .tab[aria-selected="true"]{color:#17140f}
 @media (max-width:600px){.tabs-wrap{overflow:visible}.tabs{display:flex;width:100%;gap:0}.tab{padding:0 4px;font-size:10px;letter-spacing:.08em;height:38px;flex:1}.tab-ind{height:2px;top:auto;bottom:0}}
-@media (min-width:821px){.hdr.glass{border-color:transparent;box-shadow:none}}
+@media (min-width:821px){.hdr.glass{border-color:transparent;box-shadow:none}
+  body:not(.scrolled) .hdr nav a,body:not(.scrolled) .hdr .wx,body:not(.scrolled) .hdr .wx #wxTemp,body:not(.scrolled) .hdr .icon-btn{color:#fff}}
 body.scrolled .hdr .logo img{filter:invert(1)}
 body.scrolled .hdr nav a,body.scrolled .hdr .icon-btn{color:#17140f}
 body.scrolled .hdr nav a[aria-current="page"],body.scrolled .hdr nav a:hover{background:rgba(23,20,15,.08)}
