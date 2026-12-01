@@ -1,5 +1,4 @@
 (function(){
-  if(window.innerWidth>820)return;
   var SEL='.liquid-glass',S=-34;
   var defs=document.querySelector('#lg-defs defs'),n=0,NS='http://www.w3.org/2000/svg';
   if(!defs)return;
