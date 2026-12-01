@@ -456,3 +456,16 @@
   addEventListener('keydown', function (e) { if (e.key === 'Escape') { $$('.drawer.on').forEach(closeDrawer); closeSG(); $$('.card.open').forEach(function (c) { c.classList.remove('open'); }); var ci = $('#collInfoSilver'); if (ci) ci.hidden = true; $$('.fp-panel').forEach(function (p) { p.hidden = true; }); if (typeof closeMobMenu === 'function' && mobileMenu && !mobileMenu.hidden) closeMobMenu(); } });
   document.addEventListener('click', function (e) { if (!e.target.closest('.card')) $$('.card.open').forEach(function (c) { c.classList.remove('open'); }); });
 })();
+
+/* ---------- Lenis smooth scroll (desktop only) ---------- */
+(function () {
+  if (window.innerWidth < 750) return;
+  var s = document.createElement('script');
+  s.src = 'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js';
+  s.onload = function () {
+    var lenis = new Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
+    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+  };
+  document.head.appendChild(s);
+})();
