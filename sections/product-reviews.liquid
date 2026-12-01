@@ -1,4 +1,3 @@
-{%- unless product.gift_card? or product.handle == 'gift-card' or product.id == 7321696829483 -%}
 <div class="wrap">
   <section class="pdp-sec rv-wrap" id="reviews">
     <div class="rv-head"><div><span class="eyebrow">Reviews</span><h2 class="display">{{ section.settings.heading }} <em>{{ section.settings.heading_em }}</em></h2></div></div>
@@ -9,7 +8,6 @@
     {%- endfor -%}
   </section>
 </div>
-{%- endunless -%}
 
 {% schema %}
 {

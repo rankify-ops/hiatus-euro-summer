@@ -6,7 +6,7 @@
 {%- if cat != 'extras' -%}
 <div class="wrap">
   <section class="pdp-sec">
-    <div class="sec-head"><div><span class="eyebrow">Why the {{ product.title }}</span><h2 class="display">{{ section.settings.heading }} <em>{{ section.settings.heading_em }}</em></h2></div></div>
+    <div class="sec-head"><div><span class="eyebrow">Why the {%- render 'title-fmt', title: product.title -%}</span><h2 class="display">{{ section.settings.heading }} <em>{{ section.settings.heading_em }}</em></h2></div></div>
     <div class="reasons reasons--strip">
       {%- liquid
         assign r1t = section.settings.r1_title
@@ -43,7 +43,7 @@
             assign r3b = 'One exchange within 14 days.'
           else
             assign r3t = 'Made to last'
-            assign r3b = 'A lifetime warranty against defects in materials or workmanship, for as long as you own it.'
+            assign r3b = 'A lifetime warranty against defects in materials and workmanship, for as long as you own it.'
           endif
         endif
         assign last = product.images.size | minus: 1

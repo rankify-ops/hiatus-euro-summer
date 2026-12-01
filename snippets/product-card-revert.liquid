@@ -1,0 +1,62 @@
+{%- comment -%}
+  Product card. params: product
+  Preview perf: webp srcset capped for 4-col grid; carousel data-imgs keep width tokens for JS srcset.
+{%- endcomment -%}
+{%- liquid
+  assign sized = false
+  if product.has_only_default_variant == false and product.variants.size > 1
+    assign sized = true
+  endif
+  assign imgs = product.images
+  assign first_img = product.featured_image | default: imgs.first
+-%}
+<article class="card{% if sized %} sized{% endif %}" data-card="{{ product.handle }}" data-idx="0"
+  data-imgs='[{% for im in imgs limit: 10 %}"{{ im | image_url: width: 900, format: 'webp' }}"{% unless forloop.last %},{% endunless %}{% endfor %}]'>
+  <div class="card-box">
+    <div class="card-stage">
+      <a class="card-media" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+        {%- if first_img -%}
+          {{ first_img | image_url: width: 720, format: 'webp' | image_tag: class: 'shot', loading: 'lazy', decoding: 'async', alt: product.title, sizes: '(min-width: 1400px) 22vw, (min-width: 900px) 25vw, 50vw', widths: '360, 540, 720' }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag: 'shot' }}
+        {%- endif -%}
+      </a>
+      {%- if imgs.size > 1 -%}
+        <button type="button" class="card-arrow l" data-cimg="-1" aria-label="Previous image">{% render 'icon', name: 'l' %}</button>
+        <button type="button" class="card-arrow r" data-cimg="1" aria-label="Next image">{% render 'icon', name: 'r' %}</button>
+        <div class="card-dots" aria-hidden="true">{% for im in imgs limit: 10 %}<i{% if forloop.first %} class="on"{% endif %}></i>{% endfor %}</div>
+      {%- endif -%}
+      {%- if sized -%}
+        <div class="card-sizes{% if product.variants.size <= 2 %} two{% endif %}" role="group" aria-label="Choose a size for {{ product.title | escape }}">
+          {%- for v in product.variants -%}
+            {%- liquid
+              assign pre = false
+              if v.available and v.inventory_management != blank and v.inventory_quantity <= 0
+                assign pre = true
+              endif
+            -%}
+            <button type="button" data-cardvariant="{{ v.id }}" data-title="{{ product.title | escape }}"{% if pre %} class="pre"{% endif %}{% unless v.available %} disabled class="sold-out"{% endunless %}>
+              {%- render 'size-label', value: v.title, mode: 'card' -%}{%- if pre -%}<em>Pre-order</em>{%- endif -%}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- assign _cv = product.selected_or_first_available_variant -%}
+      {%- if _cv.compare_at_price > _cv.price -%}
+        {%- assign _save = _cv.compare_at_price | minus: _cv.price -%}
+        <span class="card-save">SAVE {{ _save | money }}</span>
+      {%- endif -%}
+      <button type="button" class="wish-btn" data-wish="{{ product.handle }}" aria-label="Save {{ product.title | escape }} to wishlist">{% render 'icon', name: 'ribbon' %}</button>
+    </div>
+    {%- if product.available -%}
+      <button type="button" class="card-qa" data-cardqa="{{ product.handle }}"{% unless sized %} data-variant="{{ product.selected_or_first_available_variant.id }}"{% endunless %} data-title="{{ product.title | escape }}">Quick add {% render 'icon', name: 'arrow-up' %}</button>
+    {%- else -%}
+      <span class="card-qa" aria-disabled="true">Sold out</span>
+    {%- endif -%}
+  </div>
+  <a class="card-info" href="{{ product.url }}">
+    {% render 'stars', product: product %}
+    <div class="card-title">{{ product.title }}</div>
+    <div class="card-price">{% render 'price', product: product, use_min: true %}</div>
+  </a>
+</article>

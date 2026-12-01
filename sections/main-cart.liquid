@@ -7,7 +7,7 @@
         <div class="line">
           <a class="ph" href="{{ item.url }}">{% if item.image %}{{ item.image | image_url: width: 240 | image_tag: alt: item.product.title, loading: 'lazy' }}{% endif %}</a>
           <div>
-            <a class="n" href="{{ item.url }}">{{ item.product.title }}</a>
+            <a class="n" href="{{ item.url }}">{%- render 'title-fmt', title: item.product.title -%}</a>
             <div class="v">{% unless item.product.has_only_default_variant %}{% render 'size-label', value: item.variant.title, mode: 'plain' %}{% endunless %}</div>
             <label class="visually-hidden" for="q-{{ item.key }}">Quantity</label>
             <input class="qty-in" id="q-{{ item.key }}" type="number" min="0" name="updates[]" value="{{ item.quantity }}">

@@ -220,16 +220,16 @@
       if (t.classList.contains('size') && t.hasAttribute('data-variant')) {
         var wasOn = t.getAttribute('aria-pressed') === 'true';
         $$('.size[data-variant]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
-        if (wasOn) { idIn.value = ''; var sv2 = $('#sizeVal'); if (sv2) { var _img2 = sv2.querySelector('img'); sv2.textContent = 'No Size Selected'; if (_img2) sv2.prepend(_img2); } setNeed(''); if (history.replaceState) { var u2 = new URL(location.href); u2.searchParams.delete('variant'); history.replaceState(null, '', u2.toString()); } return; }
+        if (wasOn) { idIn.value = ''; var sv2 = $('#sizeVal'); if (sv2) sv2.textContent = 'Select'; setNeed(''); if (history.replaceState) { var u2 = new URL(location.href); u2.searchParams.delete('variant'); history.replaceState(null, '', u2.toString()); } return; }
         t.setAttribute('aria-pressed', 'true');
         idIn.value = t.getAttribute('data-variant');
-        var sv = $('#sizeVal'); if (sv) { var _img = sv.querySelector('img'); sv.textContent = t.getAttribute('data-label') + (t.hasAttribute('data-pre') ? ' · Pre-order' : ''); if (_img) sv.prepend(_img); }
+        var sv = $('#sizeVal'); if (sv) sv.textContent = t.getAttribute('data-label') + (t.hasAttribute('data-pre') ? ' · Pre-order' : '');
         var p = +t.getAttribute('data-price'), c = +t.getAttribute('data-compare');
         var pr = $('#pdpPrice'); if (pr) { var _html = (c > p ? '<span class="sale-now">' + money(p) + '</span><s>' + money(c) + '</s>' : money(p)) + ' ' + (H.currency || ''); if (c > p) { var _sv = (c - p), _pct = Math.round(_sv / c * 100); _html += '<span class="sale-badges"><span class="sale-badge">Save ' + money(_sv) + '</span><span class="sale-badge">' + _pct + '% OFF</span></span>'; } pr.innerHTML = _html; }
         var atcTop = addBtn && addBtn.querySelector('.atc-top');
         if (atcTop) atcTop.innerHTML = 'ADD TO CART &bull; ' + (c > p ? '<s class="atc-was">' + money(c) + '</s> ' : '') + money(p) + ' ' + (H.currency || '');
         var addSub = $('#addSub');
-        if (addSub) addSub.innerHTML = t.hasAttribute('data-pre') ? '<span class="atc-dot" style="background:#f59e0b"></span><b>PRE-ORDER</b> : SHIPS LATER' : '';
+        if (addSub) addSub.innerHTML = t.hasAttribute('data-pre') ? '<span class="atc-dot" style="background:#f59e0b"></span><b>PRE-ORDER</b> : SHIPS LATER' : '<span class="atc-dot"></span><b>IN STOCK</b> : READY TO SHIP';
         var ins = $('#pdpInst'); if (ins) ins.textContent = money(Math.round(p / 4));
         setNeed('');
         var d = t.closest('details'); if (d) setTimeout(function () { d.open = false; fitBuy(); }, 180);
@@ -453,40 +453,6 @@
   })();
 
   /* ---------- escape closes everything ---------- */
-  addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') {
-      $$('.drawer.on').forEach(closeDrawer); closeSG();
-      $$('.card.open').forEach(function (c) { c.classList.remove('open'); });
-      var ci = $('#collInfoSilver'); if (ci) ci.hidden = true;
-      $$('.fp-panel').forEach(function (p) { p.hidden = true; });
-      if (typeof closeMobMenu === 'function' && mobileMenu && !mobileMenu.hidden) closeMobMenu();
-      var am = $('#assureModal'); if (am && !am.hidden) { am.hidden = true; document.body.style.overflow = ''; }
-      var lb = $('#lb'); if (lb && !lb.hidden) { lb.hidden = true; document.body.style.overflow = ''; }
-    }
-  });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') { $$('.drawer.on').forEach(closeDrawer); closeSG(); $$('.card.open').forEach(function (c) { c.classList.remove('open'); }); var ci = $('#collInfoSilver'); if (ci) ci.hidden = true; $$('.fp-panel').forEach(function (p) { p.hidden = true; }); if (typeof closeMobMenu === 'function' && mobileMenu && !mobileMenu.hidden) closeMobMenu(); } });
   document.addEventListener('click', function (e) { if (!e.target.closest('.card')) $$('.card.open').forEach(function (c) { c.classList.remove('open'); }); });
-
-  /* ---------- overflow safety net: clear stuck overflow:hidden ---------- */
-  (function () {
-    var last = 0;
-    function unstick() {
-      var isHidden = document.body.style.overflow === 'hidden' ||
-        getComputedStyle(document.body).overflow === 'hidden';
-      if (!isHidden) return;
-      var mm = document.getElementById('mobileMenu');
-      var am = document.getElementById('assureModal');
-      var lb = document.getElementById('lb');
-      if (mm && !mm.hidden) return;
-      if (am && !am.hidden) return;
-      if (lb && !lb.hidden) return;
-      var kv = document.querySelectorAll('.needsclick[style*="display: flex"], .needsclick[style*="display:flex"]');
-      var kvVisible = false;
-      kv.forEach(function (el) { if (el.offsetHeight > 0) kvVisible = true; });
-      if (kvVisible) return;
-      document.body.style.overflow = '';
-      document.body.classList.remove('klaviyo-prevent-body-scrolling');
-    }
-    document.addEventListener('touchstart', function () { var now = Date.now(); if (now - last > 800) { last = now; unstick(); } }, { passive: true });
-    document.addEventListener('mousedown', function () { var now = Date.now(); if (now - last > 800) { last = now; unstick(); } });
-  })();
 })();

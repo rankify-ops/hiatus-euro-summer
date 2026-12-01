@@ -1,0 +1,593 @@
+{% doc %}
+  Gift-card turntable and the finished transparent still.
+  The still URL is the uploaded render. It is not product.featured_image.
+  Context url returns that URL alone. photo is the second gallery image.
+  thumb is its thumbnail. card is the collection spin. On a wide product page,
+  pdp is the spin with this still underneath. At the theme's mobile gallery
+  width the product page shows only the still and never assigns the WebM or
+  animated WebP.
+  Apple WebKit uses the 480-frame WebP. Other browsers use the WebM.
+  Reduced motion never assigns either source.
+
+  @param {string} context - url, photo, thumb, pdp, or card
+  @param {string} [alt] - Accessible name for the still
+
+  @example
+  {% render 'gift-card-turntable', context: 'pdp', alt: product.title %}
+{% enddoc %}
+
+{%- liquid
+  assign gc_still_src = 'https://cdn.shopify.com/s/files/1/0584/3366/7115/files/gift-card-rendered-front-hero-transparent-2400.png?v=1794042860'
+  assign gc_src = 'https://cdn.shopify.com/s/files/1/0584/3366/7115/files/gift-card-transparent-1080-60fps-web.webm?v=1794033900'
+  assign gc_ios_webp = 'https://cdn.shopify.com/s/files/1/0584/3366/7115/files/gift-card-turntable-ios-r4-60.webp?v=1794040188'
+  assign gc_context = context | default: 'card'
+  assign gc_alt = alt | default: ''
+  assign gc_q = '&'
+  unless gc_still_src contains '?'
+    assign gc_q = '?'
+  endunless
+  assign gc_srcset = ''
+  assign gc_sizes = ''
+  assign gc_widths = ''
+  if gc_context == 'pdp' or gc_context == 'photo'
+    assign gc_widths = '600,900,1200,1600,2400' | split: ','
+    assign gc_sizes = '(min-width: 821px) 60vw, 100vw'
+  elsif gc_context == 'card'
+    assign gc_widths = '360,540,720' | split: ','
+    assign gc_sizes = '(min-width: 1400px) 22vw, (min-width: 900px) 25vw, 50vw'
+  endif
+  if gc_widths != blank
+    for gc_w in gc_widths
+      assign gc_piece = gc_still_src | append: gc_q | append: 'width=' | append: gc_w | append: ' ' | append: gc_w | append: 'w'
+      if gc_srcset == blank
+        assign gc_srcset = gc_piece
+      else
+        assign gc_srcset = gc_srcset | append: ', ' | append: gc_piece
+      endif
+    endfor
+  endif
+-%}
+{%- if gc_context == 'url' -%}
+{{- gc_still_src -}}
+{%- elsif gc_context == 'thumb' -%}
+<img src="{{ gc_still_src | append: gc_q | append: 'width=120' | escape }}" alt="{{ gc_alt | escape }}" width="120" height="100" loading="lazy">
+{%- elsif gc_context == 'photo' -%}
+<img src="{{ gc_still_src | escape }}" srcset="{{ gc_srcset | escape }}" sizes="{{ gc_sizes | escape }}" alt="{{ gc_alt | escape }}" width="2400" height="2000" loading="eager">
+{%- else -%}
+<img
+  class="{% if gc_context == 'pdp' %}gc-turn__still{% else %}shot gc-turn__still{% endif %}"
+  {% if gc_context == 'pdp' %}
+    data-gc-still="{{ gc_still_src | escape }}"
+    data-gc-srcset="{{ gc_srcset | escape }}"
+    data-gc-sizes="{{ gc_sizes | escape }}"
+  {% else %}
+    src="{{ gc_still_src | escape }}"
+    srcset="{{ gc_srcset | escape }}"
+    sizes="{{ gc_sizes | escape }}"
+    loading="lazy"
+    decoding="async"
+  {% endif %}
+  alt="{{ gc_alt | escape }}"
+  width="2400"
+  height="2000"
+>
+<video
+  class="gc-turn__video"
+  data-gc-turn
+  data-src="{{ gc_src | escape }}"
+  data-src-webp="{{ gc_ios_webp | escape }}"
+  {% unless gc_context == 'pdp' %}poster="{{ gc_still_src | escape }}"{% endunless %}
+  muted
+  loop
+  playsinline
+  webkit-playsinline
+  preload="none"
+  disablepictureinpicture
+  disableremoteplayback
+  width="1080"
+  height="1080"
+  aria-hidden="true"
+></video>
+<img class="gc-turn__anim" alt="" width="720" height="720" hidden data-gc-anim>
+<button type="button" class="gc-turn__play" hidden data-gc-play aria-pressed="false">Play motion</button>
+{%- endif -%}
+
+{% stylesheet %}
+.card-media:has(video[data-gc-turn]) {
+  background: transparent !important;
+}
+.gc-turn__video {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  opacity: 0;
+  background: transparent;
+  pointer-events: none;
+}
+.card-media.is-gc-live .gc-turn__still,
+.pm.pm-turn.is-gc-live .gc-turn__still {
+  opacity: 0;
+}
+.card-media.is-gc-live .gc-turn__video,
+.pm.pm-turn.is-gc-live .gc-turn__video {
+  opacity: 1;
+}
+.card-media.is-gc-still .gc-turn__video,
+.pm.pm-turn.is-gc-still .gc-turn__video {
+  display: none !important;
+}
+.gc-turn__play {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+.gc-turn__play[hidden] {
+  display: none !important;
+}
+.gc-turn__anim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  pointer-events: none;
+}
+.gc-turn__anim[hidden] {
+  display: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  video[data-gc-turn] {
+    display: none !important;
+  }
+}
+.pm.pm-turn.cut {
+  aspect-ratio: 1 / 1;
+  height: auto;
+  background: transparent !important;
+}
+.pm.pm-turn.cut img.gc-turn__still,
+.pm.pm-turn .gc-turn__video {
+  object-fit: contain;
+  transform: none;
+  padding: 0;
+  filter: none;
+  background: transparent;
+}
+.pm-th.gc-th {
+  background: transparent;
+}
+.pm-th.gc-th img {
+  object-fit: contain;
+  background: transparent;
+}
+.pm.gc-photo {
+  background: transparent !important;
+}
+.pm.gc-photo img {
+  object-fit: contain;
+  background: transparent;
+}
+@media (max-width: 1080px) {
+  .pdp-media .pm.pm-turn {
+    display: none !important;
+  }
+}
+@media (min-width: 821px) {
+  .pdp-media .pm.gc-photo:not(.cut):last-child:nth-child(even) {
+    background: transparent !important;
+  }
+  .pdp-media .pm.gc-photo:not(.cut):last-child:nth-child(even) img {
+    object-fit: contain;
+    max-height: 80vh;
+    width: 100%;
+    height: auto;
+    transform: none;
+    background: transparent;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+(function () {
+  if (window.HiatusGiftCardTurntable) return;
+
+  function motionQuery() {
+    return window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  }
+
+  function webmOk(probe) {
+    if (!probe.canPlayType) return false;
+    return !!(
+      probe.canPlayType('video/webm; codecs="vp09.00.10.08"') ||
+      probe.canPlayType('video/webm; codecs="vp9"') ||
+      probe.canPlayType('video/webm')
+    );
+  }
+
+  function appleEngine() {
+    var ua = navigator.userAgent || '';
+    if (/iP(hone|ad|od)/.test(ua)) return true;
+    if (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) return true;
+    var vendor = navigator.vendor || '';
+    if (vendor.indexOf('Apple') === -1) return false;
+    return !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS/.test(ua);
+  }
+
+  function choose(video) {
+    var probe = document.createElement('video');
+    var webp = video.getAttribute('data-src-webp') || '';
+    var webm = video.getAttribute('data-src') || '';
+    if (appleEngine()) {
+      if (webp) return { url: webp, kind: 'webp' };
+      return null;
+    }
+    if (webm && webmOk(probe)) return { url: webm, kind: 'webm' };
+    return null;
+  }
+
+  function classify(video) {
+    if (!video.videoWidth) return 'wait';
+    var canvas = classify.canvas || (classify.canvas = document.createElement('canvas'));
+    var size = 48;
+    canvas.width = size;
+    canvas.height = size;
+    var ctx = canvas.getContext('2d', { willReadFrequently: true });
+    ctx.clearRect(0, 0, size, size);
+    var data;
+    try {
+      ctx.drawImage(video, 0, 0, size, size);
+      data = ctx.getImageData(0, 0, size, size).data;
+    } catch (err) {
+      return 'unreadable';
+    }
+    var zero = 0;
+    var partial = 0;
+    var full = 0;
+    for (var i = 3; i < data.length; i += 16) {
+      var alpha = data[i];
+      if (alpha < 12) zero += 1;
+      else if (alpha > 243) full += 1;
+      else partial += 1;
+    }
+    if (partial > 0 || (zero > 0 && full > 0)) return 'live';
+    if (full > 0 && zero === 0) return 'opaque';
+    return 'wait';
+  }
+
+  function setup(video) {
+    if (video.getAttribute('data-gc-ready') === '1') return;
+    video.setAttribute('data-gc-ready', '1');
+    var host = video.closest('.card-media, .pm') || video.parentElement || video;
+    var choice = choose(video);
+    var button = host.querySelector('[data-gc-play]');
+    if (button) {
+      var link = host.closest('a.card-media');
+      var fig = host.closest('figure');
+      if (link && link.parentNode) link.parentNode.insertBefore(button, link.nextSibling);
+      else if (fig && fig.parentNode) fig.parentNode.insertBefore(button, fig.nextSibling);
+    }
+    var anim = host.querySelector('[data-gc-anim]');
+    var mq = motionQuery();
+    var armed = false;
+    var hardStop = false;
+    var userPaused = false;
+    var intersecting = false;
+    var timer = 0;
+    var webpMode = !!(choice && choice.kind === 'webp');
+    var pdp = !!video.closest('.pdp-media');
+    var layoutQuery = window.matchMedia ? window.matchMedia('(max-width: 1080px)') : null;
+    var heldForMobile = false;
+
+    function mobilePdp() {
+      return pdp && !!(layoutQuery && layoutQuery.matches);
+    }
+
+    function reduced() {
+      return !!(mq && mq.matches);
+    }
+
+    function stop(reason) {
+      var motion = reason === 'motion';
+      if (!motion && hardStop) return;
+      if (!motion) hardStop = true;
+      armed = false;
+      window.clearTimeout(timer);
+      host.classList.remove('is-gc-live');
+      host.classList.add('is-gc-still');
+      video.pause();
+      if (video.getAttribute('src')) {
+        video.removeAttribute('src');
+        try { video.load(); } catch (err) {}
+      }
+      if (anim) {
+        anim.removeAttribute('src');
+        anim.hidden = true;
+      }
+      if (button) button.hidden = true;
+      host.classList.remove('is-gc-tap');
+      video.setAttribute('data-gc-state', motion ? 'motion' : (reason || 'still'));
+    }
+
+    function showTap() {
+      window.clearTimeout(timer);
+      host.classList.remove('is-gc-live');
+      host.classList.remove('is-gc-still');
+      host.classList.add('is-gc-tap');
+      if (button) button.hidden = false;
+      video.setAttribute('data-gc-state', 'tap');
+    }
+
+    function reveal() {
+      window.clearTimeout(timer);
+      host.classList.remove('is-gc-still');
+      host.classList.remove('is-gc-tap');
+      host.classList.add('is-gc-live');
+      if (button) button.hidden = true;
+      video.setAttribute('data-gc-state', 'live');
+    }
+
+    function onFrame() {
+      if (!armed || hardStop) return;
+      var result = classify(video);
+      if (result === 'wait') {
+        watchFrame();
+        return;
+      }
+      if (result === 'live') reveal();
+      else stop(result);
+    }
+
+    function watchFrame() {
+      if (video.requestVideoFrameCallback) video.requestVideoFrameCallback(onFrame);
+      else video.addEventListener('timeupdate', onFrame, { once: true });
+    }
+
+    function dropMotion() {
+      armed = false;
+      window.clearTimeout(timer);
+      video.pause();
+      if (video.getAttribute('src')) {
+        video.removeAttribute('src');
+        try { video.load(); } catch (err) {}
+      }
+      video.removeAttribute('poster');
+      if (anim) {
+        anim.removeAttribute('src');
+        anim.hidden = true;
+      }
+      host.classList.remove('is-gc-live');
+      host.classList.remove('is-gc-tap');
+      host.classList.add('is-gc-still');
+      if (button) button.hidden = true;
+      video.setAttribute('data-gc-state', 'mobile-still');
+    }
+
+    function hydrateDesktopStill() {
+      var still = host.querySelector('.gc-turn__still');
+      if (!still) return;
+      var url = still.getAttribute('data-gc-still') || '';
+      if (url && !still.getAttribute('src')) {
+        if (still.getAttribute('data-gc-srcset')) still.setAttribute('srcset', still.getAttribute('data-gc-srcset'));
+        if (still.getAttribute('data-gc-sizes')) still.setAttribute('sizes', still.getAttribute('data-gc-sizes'));
+        still.src = url;
+      }
+      if (url && !video.getAttribute('poster')) video.setAttribute('poster', url);
+    }
+
+    function syncLayout() {
+      if (mobilePdp()) {
+        heldForMobile = true;
+        dropMotion();
+        return;
+      }
+      hydrateDesktopStill();
+      if (heldForMobile) {
+        heldForMobile = false;
+        hardStop = false;
+        armed = false;
+        userPaused = false;
+      }
+      if (reduced()) {
+        stop('motion');
+        return;
+      }
+      if (!choice) {
+        stop('unsupported');
+        return;
+      }
+      if (intersecting) arm();
+    }
+
+    function setButton(playing) {
+      if (!button) return;
+      button.hidden = false;
+      button.textContent = playing ? 'Pause motion' : 'Play motion';
+      button.setAttribute('aria-pressed', playing ? 'true' : 'false');
+    }
+
+    function syncWebp() {
+      if (mobilePdp() || !webpMode || !anim) return;
+      var play = intersecting && !userPaused && !reduced() && !hardStop;
+      if (play) {
+        if (anim.getAttribute('src') !== choice.url) anim.src = choice.url;
+        anim.hidden = false;
+        host.classList.add('is-gc-live');
+        host.classList.remove('is-gc-still');
+        setButton(true);
+        video.setAttribute('data-gc-kind', 'webp');
+        video.setAttribute('data-gc-state', 'webp');
+        return;
+      }
+      anim.removeAttribute('src');
+      anim.hidden = true;
+      host.classList.remove('is-gc-live');
+      if (!reduced() && !hardStop) {
+        host.classList.remove('is-gc-still');
+        setButton(false);
+        video.setAttribute('data-gc-state', userPaused ? 'paused' : 'webp-off');
+      }
+    }
+
+    function arm() {
+      if (mobilePdp()) return;
+      if (webpMode) {
+        syncWebp();
+        return;
+      }
+      if (hardStop || reduced() || !choice || !intersecting || armed) return;
+      armed = true;
+      host.classList.remove('is-gc-still');
+      host.classList.remove('is-gc-tap');
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute('playsinline', '');
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      video.setAttribute('data-gc-kind', choice.kind);
+      video.src = choice.url;
+      video.addEventListener('error', function () {
+        if (armed) stop('error');
+      }, { once: true });
+      startPlay(false);
+    }
+
+    function startPlay(fromGesture) {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(function () {
+        if (armed && intersecting && !host.classList.contains('is-gc-live') && !host.classList.contains('is-gc-tap')) stop('timeout');
+      }, 8000);
+      var played = video.play();
+      if (played && played.then) {
+        played.then(function () {
+          if (button) button.hidden = true;
+          watchFrame();
+        }).catch(function () {
+          if (fromGesture) stop('autoplay');
+          else showTap();
+        });
+      } else {
+        watchFrame();
+      }
+    }
+
+    if (button) {
+      button.addEventListener('click', function (event) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (mobilePdp() || hardStop || reduced() || !choice) return;
+        if (webpMode) {
+          userPaused = video.getAttribute('data-gc-state') === 'webp';
+          syncWebp();
+          return;
+        }
+        if (!armed) {
+          intersecting = true;
+          arm();
+          return;
+        }
+        button.hidden = true;
+        startPlay(true);
+      });
+    }
+
+    syncLayout();
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          intersecting = entry.isIntersecting;
+          if (mobilePdp()) {
+            dropMotion();
+            return;
+          }
+          if (!intersecting) {
+            if (webpMode) syncWebp();
+            else if (armed) video.pause();
+            return;
+          }
+          if (webpMode) {
+            syncWebp();
+            return;
+          }
+          if (armed) {
+            var again = video.play();
+            if (again && again.catch) again.catch(function () {});
+            if (!host.classList.contains('is-gc-live')) watchFrame();
+            return;
+          }
+          arm();
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.01 });
+      observer.observe(host);
+    } else {
+      intersecting = true;
+      arm();
+    }
+
+    document.addEventListener('visibilitychange', function () {
+      if (mobilePdp()) {
+        dropMotion();
+        return;
+      }
+      if (document.hidden) {
+        if (webpMode && anim) {
+          anim.removeAttribute('src');
+          anim.hidden = true;
+        } else video.pause();
+        return;
+      }
+      if (webpMode) {
+        syncWebp();
+        return;
+      }
+      if (armed && intersecting) {
+        var again = video.play();
+        if (again && again.catch) again.catch(function () {});
+        if (!host.classList.contains('is-gc-live')) watchFrame();
+      }
+    });
+
+    if (mq && mq.addEventListener) {
+      mq.addEventListener('change', function () {
+        if (mobilePdp()) {
+          dropMotion();
+          return;
+        }
+        if (reduced()) stop('motion');
+        else if (webpMode) syncWebp();
+        else if (!hardStop) arm();
+      });
+    }
+
+    if (layoutQuery) {
+      var onLayout = function () { syncLayout(); };
+      if (layoutQuery.addEventListener) layoutQuery.addEventListener('change', onLayout);
+      else if (layoutQuery.addListener) layoutQuery.addListener(onLayout);
+    }
+  }
+
+  function boot() {
+    document.querySelectorAll('video[data-gc-turn]').forEach(setup);
+  }
+
+  window.HiatusGiftCardTurntable = { classify: classify, boot: boot };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+{% endjavascript %}
