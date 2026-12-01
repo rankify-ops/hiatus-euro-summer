@@ -260,7 +260,7 @@ footer .glass{color:var(--stone)}
 .tab[aria-selected="true"]{color:#17140f}
 @media (max-width:600px){.tabs-wrap{overflow:visible}.tabs{display:flex;width:100%;gap:0}.tab{padding:0 4px;font-size:10px;letter-spacing:.08em;height:38px;flex:1}.tab-ind{height:2px;top:auto;bottom:0}}
 /* 1: header stays frosted; over the light page it turns to light frost with dark marks */
-body.scrolled .hdr.glass{background:linear-gradient(140deg,rgba(255,255,255,.72),rgba(255,255,255,.45) 55%,rgba(255,255,255,.62));backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);border-color:rgba(255,255,255,.12);box-shadow:none}
+body.scrolled .hdr.glass{background:linear-gradient(140deg,rgba(255,255,255,.22),rgba(255,255,255,.12) 55%,rgba(255,255,255,.18));backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);border-color:rgba(255,255,255,.12);box-shadow:none}
 body.scrolled .hdr .logo img{filter:invert(1)}
 body.scrolled .hdr nav a,body.scrolled .hdr .icon-btn{color:#17140f}
 body.scrolled .hdr nav a[aria-current="page"],body.scrolled .hdr nav a:hover{background:rgba(23,20,15,.08)}
