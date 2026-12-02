@@ -87,7 +87,7 @@
           "type": "tab",
           "settings": {
             "label": "Best sellers",
-            "collection": "best-sellers"
+            "collection": "all"
           }
         },
         "rings": {
