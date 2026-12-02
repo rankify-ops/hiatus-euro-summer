@@ -259,6 +259,21 @@
         "button": "Join",
         "success": "You're on the list."
       }
+    },
+    "instagram": {
+      "type": "apps",
+      "blocks": {
+        "instafeed": {
+          "type": "shopify://apps/gsc-instagram-feed/blocks/instafeed/96970b1b-b770-454f-b16b-51f47e1aa4ed",
+          "settings": {
+            "widget_id": "GSC-mmgVObVkfYuCRKX"
+          }
+        }
+      },
+      "block_order": [
+        "instafeed"
+      ],
+      "settings": {}
     }
   },
   "order": [
@@ -268,6 +283,7 @@
     "cats",
     "story",
     "worn",
-    "join"
+    "join",
+    "instagram"
   ]
 }
