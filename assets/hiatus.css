@@ -1264,7 +1264,7 @@ body:has(#drawer.on) .toast{display:none}
 
 /* 5 tabs on mobile: even row */
 @media (max-width:600px){
-  .tabs-wrap{justify-content:center!important;overflow:visible!important;padding:0 var(--gutter,16px) 10px}
+  .tabs-wrap{justify-content:center!important;overflow:visible!important;padding:32px var(--gutter,16px) 10px;margin-bottom:22px}
   .tabs{display:flex!important;width:100%!important;gap:0!important}
   .tab{padding:0 2px!important;font-size:10px!important;letter-spacing:.08em!important;flex:1!important}
 }
