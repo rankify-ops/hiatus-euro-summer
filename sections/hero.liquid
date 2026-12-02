@@ -19,7 +19,7 @@
 .bf-hh__dot.is-on{background:#fff}
 @media(max-width:749px){
 .bf-hh__vid-mob{display:block;position:absolute;inset:0;z-index:1}
-.bf-hh__vid-mob video{width:100%;height:100%;object-fit:cover;display:block}
+.bf-hh__vid-mob video,.bf-hh__vid-mob img{width:100%;height:100%;object-fit:cover;display:block}
 .bf-hh__vid-mob~.bf-hh__pane{display:none}
 .bf-hh__txt{display:none}
 .bf-hh__dots{display:none}
@@ -35,9 +35,7 @@
 <div class="bf-hh" allow-transparent-header data-bf-hh>
   <div class="bf-hh__stage">
     <div class="bf-hh__vid-mob">
-      <video autoplay loop muted playsinline>
-        <source src="{{ 'hero-mobile-video.mp4' | asset_url }}" type="video/mp4">
-      </video>
+      <img src="{{ 'hero-mobile-silver.webp' | asset_url }}" alt="" width="1611" height="2000" fetchpriority="high">
     </div>
     <div class="bf-hh__pane">
     {%- for block in section.blocks -%}
