@@ -244,6 +244,7 @@
         "w4",
         "w5"
       ],
+      "disabled": true,
       "settings": {
         "eyebrow": "Worn by you",
         "heading": "Earn the",
@@ -283,7 +284,7 @@
     "cats",
     "story",
     "worn",
-    "join",
-    "instagram"
+    "instagram",
+    "join"
   ]
 }
