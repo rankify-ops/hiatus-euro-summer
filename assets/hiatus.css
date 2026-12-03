@@ -888,6 +888,7 @@ footer{position:relative;z-index:2;padding-block:0 30px}
 .foot-email{flex:1;min-width:0;height:48px;border-radius:999px;padding:0 20px;font:inherit;background:rgba(255,255,255,.75);color:#17140f;border:1px solid rgba(23,20,15,.2);outline:none}
 .foot-email::placeholder{color:rgba(23,20,15,.5)}
 .foot-form .foot-sub{flex:none;height:48px;background:#17140f!important;color:#fff!important;border:0!important}
+@media (max-width:600px){.foot-form{flex-direction:column}.foot-email{flex:none;width:100%}.foot-form .foot-sub{width:100%}}
 .foot-sub:hover{opacity:.8}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--stone-mute);border-top:1px solid var(--glass-edge-soft);padding-top:20px;margin-top:6px}
 
