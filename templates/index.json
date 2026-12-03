@@ -254,6 +254,7 @@
     },
     "join": {
       "type": "newsletter",
+      "disabled": true,
       "settings": {
         "heading": "New drops land here first.",
         "text": "Join the list to hear about new releases.",

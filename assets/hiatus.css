@@ -882,12 +882,12 @@ footer{position:relative;z-index:2;padding-block:0 30px}
 .foot .logo{text-align:left;padding-left:0;margin-bottom:14px}
 .foot p{color:var(--stone-dim);font-size:14px;margin:0;max-width:34ch}
 .foot-menus{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
-.foot-signup{display:flex;flex-direction:column;gap:8px;justify-self:end;max-width:260px}
+.foot-signup{display:flex;flex-direction:column;gap:8px;justify-self:end;max-width:360px;width:100%}
 .foot-signup p{font-size:13px;line-height:1.5;margin:0 0 4px}
-.foot-form{display:flex;gap:0;border-radius:999px;overflow:hidden;border:1px solid var(--glass-edge-soft);height:40px}
-.foot-email{flex:1;min-width:0;padding:0 16px;border:0;background:rgba(255,255,255,.08);color:var(--stone);font:13px var(--f-body);outline:none}
-.foot-email::placeholder{color:var(--stone-mute)}
-.foot-sub{flex:none;padding:0 20px;border:0;background:var(--stone);color:var(--bg);font:500 11px/1 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:opacity .2s}
+.foot-form{display:flex;gap:8px}
+.foot-email{flex:1;min-width:0;height:48px;border-radius:999px;padding:0 20px;font:inherit;background:rgba(255,255,255,.75);color:#17140f;border:1px solid rgba(23,20,15,.2);outline:none}
+.foot-email::placeholder{color:rgba(23,20,15,.5)}
+.foot-form .foot-sub{flex:none;height:48px;background:#17140f!important;color:#fff!important;border:0!important}
 .foot-sub:hover{opacity:.8}
 .legal{grid-column:1/-1;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--stone-mute);border-top:1px solid var(--glass-edge-soft);padding-top:20px;margin-top:6px}
 
